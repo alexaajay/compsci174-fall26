@@ -7,6 +7,9 @@
   <title>Alexa's Showcase Wall</title>
 
   <style>
+
+    /* ==================== COLORS ==================== */
+
     :root {
       --bg: #F5F9FC;
       --card: #FFFFFF;
@@ -36,7 +39,7 @@
       display: none !important;
     }
 
-    /* ---------- Header ---------- */
+    /* ==================== HEADER ==================== */
 
     header {
       padding: 2.5rem 1rem 2rem;
@@ -57,7 +60,32 @@
       color: var(--muted);
     }
 
-    /* ---------- Main navigation tabs ---------- */
+    /* ==================== BUTTONS ==================== */
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: .55rem 1.1rem;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      transition: background .15s ease;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ==================== MAIN TABS ==================== */
 
     .main-tabs {
       display: flex;
@@ -74,13 +102,11 @@
       border-radius: 8px;
       padding: .75rem 1.5rem;
       font-size: .95rem;
-      font-weight: 600;
       border-bottom: 3px solid transparent;
     }
 
     .main-tabs button:hover {
       background: var(--bg);
-      color: var(--ink);
     }
 
     .main-tabs button[aria-selected="true"] {
@@ -89,19 +115,13 @@
       border-bottom-color: var(--accent);
     }
 
-    /* ---------- Main layout ---------- */
-
     main {
       max-width: 1200px;
       margin: 0 auto;
       padding: 2rem 1.5rem;
     }
 
-    .tab-panel {
-      width: 100%;
-    }
-
-    /* ---------- Create a Post page ---------- */
+    /* ==================== POST FORM ==================== */
 
     .create-container {
       max-width: 600px;
@@ -112,14 +132,13 @@
       background: var(--card);
       padding: 2rem;
       border-radius: var(--radius);
-      box-shadow: 0 2px 8px rgba(41,70,91,.04);
       border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(41,70,91,.04);
     }
 
     form h2 {
       margin: 0;
       font-size: 1.5rem;
-      color: var(--ink);
     }
 
     .form-description {
@@ -145,7 +164,9 @@
       color: var(--ink);
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -155,40 +176,20 @@
       resize: vertical;
     }
 
-    /* ---------- Buttons ---------- */
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: 999px;
-      padding: .55rem 1.1rem;
-      background: var(--accent);
-      color: white;
-      font-weight: 600;
-      transition: background .15s ease;
-    }
-
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: wait;
-    }
-
     form button {
       margin-top: 1.5rem;
       width: 100%;
       padding: .8rem;
-      background: var(--accent);
-      color: white;
     }
 
     form button:hover:not(:disabled) {
       background: #345873;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: .8rem;
+      margin: .4rem 0;
     }
 
     #status {
@@ -202,8 +203,6 @@
       color: #b91c1c;
     }
 
-    /* ---------- Submission confirmation ---------- */
-
     .confirmation {
       background: var(--green);
       color: #3D655B;
@@ -213,13 +212,7 @@
       font-size: .9rem;
     }
 
-    /* ---------- Gallery ---------- */
-
-    .gallery {
-      min-width: 0;
-    }
-
-    /* ---------- Sorting controls ---------- */
+    /* ==================== WALL CONTROLS ==================== */
 
     .gallery-toolbar {
       display: flex;
@@ -233,7 +226,6 @@
     .gallery-toolbar h2 {
       margin: 0;
       font-size: 1.5rem;
-      color: var(--ink);
     }
 
     .sort-controls {
@@ -251,18 +243,10 @@
     .sort-controls select {
       width: auto;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
       font-size: .85rem;
       font-weight: 600;
       cursor: pointer;
     }
-
-    .sort-controls select:hover {
-      background: var(--blue);
-    }
-
-    /* ---------- Category navigation ---------- */
 
     .category-filters {
       display: flex;
@@ -288,7 +272,7 @@
       border-color: var(--accent);
     }
 
-    /* ---------- Category sections ---------- */
+    /* ==================== CATEGORY SECTIONS ==================== */
 
     #wall {
       display: flex;
@@ -307,28 +291,28 @@
       margin: 0 0 1rem;
       font-size: 1.1rem;
       font-weight: 600;
-      color: var(--ink);
     }
 
     .category-grid {
       display: grid;
       grid-template-columns: repeat(
-        auto-fill, minmax(min(100%, 280px), 1fr)
+        auto-fill, minmax(min(100%, 300px), 1fr)
       );
       gap: 1rem;
+      align-items: start;
     }
 
-    /* ---------- Individual post cards ---------- */
+    /* ==================== POST CARDS ==================== */
 
     .post {
       background: var(--card);
       border-radius: var(--radius);
       padding: 1.25rem;
+      border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(41,70,91,.04);
       display: flex;
       flex-direction: column;
-      gap: .6rem;
-      border: 1px solid var(--border);
+      gap: .7rem;
       overflow-wrap: anywhere;
       min-width: 0;
     }
@@ -348,7 +332,6 @@
     .post h3 {
       margin: 0;
       font-size: 1.15rem;
-      color: var(--ink);
     }
 
     .post .body {
@@ -356,18 +339,10 @@
       white-space: pre-wrap;
     }
 
-    .post img {
-      width: 100%;
-      max-height: 350px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: var(--bg);
-    }
-
     .post a {
       color: var(--accent);
-      word-break: break-all;
       font-weight: 500;
+      font-size: .85rem;
     }
 
     .post footer {
@@ -379,6 +354,7 @@
       font-size: .8rem;
       color: var(--muted);
       padding-top: .75rem;
+      border-top: 1px solid var(--border);
     }
 
     .like {
@@ -400,7 +376,165 @@
       padding: 1rem;
     }
 
-    /* ---------- Mobile layout ---------- */
+    /* ==================== CONTENT PREVIEWS ==================== */
+
+    .preview {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    /* Image previews */
+
+    .image-preview {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: var(--bg);
+      border-radius: 8px;
+      cursor: zoom-in;
+    }
+
+    .image-preview img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    /* Website and video previews */
+
+    .preview iframe {
+      display: block;
+      width: 100%;
+      border: none;
+      background: white;
+    }
+
+    .website-preview iframe {
+      height: 240px;
+    }
+
+    .video-preview iframe {
+      aspect-ratio: 16 / 9;
+    }
+
+    .music-preview iframe {
+      height: 152px;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .5rem .7rem;
+      background: var(--blue);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .preview-button,
+    .read-more {
+      background: transparent;
+      color: var(--accent);
+      padding: .25rem 0;
+      border-radius: 4px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .preview-button:hover,
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Expandable stories */
+
+    .story-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .story-text.expanded {
+      display: block;
+      overflow: visible;
+    }
+
+    .read-more {
+      align-self: flex-start;
+    }
+
+    /* ==================== EXPANDED PREVIEW ==================== */
+
+    dialog {
+      width: min(1000px, 92vw);
+      max-height: 90vh;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--ink);
+      overflow: auto;
+    }
+
+    dialog::backdrop {
+      background: rgba(20, 40, 55, .65);
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--blue);
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .close-preview {
+      background: var(--card);
+      color: var(--ink);
+      padding: .4rem .9rem;
+      flex-shrink: 0;
+    }
+
+    #dialog-content {
+      padding: 1rem;
+    }
+
+    #dialog-content img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    #dialog-content iframe {
+      display: block;
+      width: 100%;
+      height: 65vh;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    #dialog-content a {
+      display: inline-block;
+      margin-top: .75rem;
+      color: var(--accent);
+    }
+
+    /* ==================== MOBILE ==================== */
 
     @media (max-width: 600px) {
       main {
@@ -437,21 +571,20 @@
         grid-template-columns: 1fr;
       }
     }
+
   </style>
 </head>
 
 <body>
 
-  <!-- =====================================================================
-       STRUCTURE (HTML) — this is WHAT is on the page.
-       ===================================================================== -->
+  <!-- ==================== HEADER ==================== -->
 
   <header>
     <h1>Alexa's Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
   </header>
 
-  <!-- ---------- Main navigation tabs ---------- -->
+  <!-- ==================== MAIN TABS ==================== -->
 
   <nav
     class="main-tabs"
@@ -482,61 +615,51 @@
 
   <main>
 
-    <!-- ==========================================
-         TAB 1: SHOWCASE WALL
-         ========================================== -->
+    <!-- ==================== SHOWCASE WALL ==================== -->
 
     <section
       id="wall-panel"
-      class="tab-panel"
       role="tabpanel"
       aria-labelledby="wall-tab">
 
-      <div class="gallery">
+      <div
+        id="confirmation"
+        class="confirmation"
+        role="status"
+        hidden>
+      </div>
 
-        <div
-          id="confirmation"
-          class="confirmation"
-          role="status"
-          hidden>
+      <div class="gallery-toolbar">
+
+        <h2>Explore the showcase</h2>
+
+        <div class="sort-controls">
+          <label for="sort-order">Sort by:</label>
+
+          <select id="sort-order">
+            <option value="newest">Newest first</option>
+            <option value="liked">Most liked</option>
+          </select>
         </div>
-
-        <div class="gallery-toolbar">
-
-          <h2>Explore the showcase</h2>
-
-          <div class="sort-controls">
-            <label for="sort-order">Sort by:</label>
-
-            <select id="sort-order">
-              <option value="newest">Newest first</option>
-              <option value="liked">Most liked</option>
-            </select>
-          </div>
-
-        </div>
-
-        <nav
-          id="category-filters"
-          class="category-filters"
-          aria-label="Filter posts by category">
-        </nav>
-
-        <section id="wall" aria-live="polite">
-          <p class="empty">Loading…</p>
-        </section>
 
       </div>
 
+      <nav
+        id="category-filters"
+        class="category-filters"
+        aria-label="Filter posts by category">
+      </nav>
+
+      <section id="wall" aria-live="polite">
+        <p class="empty">Loading…</p>
+      </section>
+
     </section>
 
-    <!-- ==========================================
-         TAB 2: CREATE A POST
-         ========================================== -->
+    <!-- ==================== CREATE A POST ==================== -->
 
     <section
       id="create-panel"
-      class="tab-panel"
       role="tabpanel"
       aria-labelledby="create-tab"
       hidden>
@@ -587,6 +710,11 @@
             placeholder="https://…"
           />
 
+          <p class="hint">
+            Direct image links, websites, YouTube videos and
+            Spotify links can appear as previews on the wall.
+          </p>
+
           <button type="submit">Post to the wall</button>
 
           <div id="status" role="status"></div>
@@ -599,9 +727,26 @@
 
   </main>
 
-  <!-- =====================================================================
-       BEHAVIOR (JavaScript) — this is what the page DOES.
-       ===================================================================== -->
+  <!-- ==================== EXPANDED PREVIEW WINDOW ==================== -->
+
+  <dialog id="preview-dialog">
+
+    <div class="dialog-header">
+      <h2 id="dialog-title">Preview</h2>
+
+      <button
+        id="close-preview"
+        class="close-preview"
+        type="button">
+        Close ✕
+      </button>
+    </div>
+
+    <div id="dialog-content"></div>
+
+  </dialog>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
 
   <script type="module">
 
@@ -625,11 +770,14 @@
     const statusEl = document.getElementById("status");
 
     if (SUPABASE_URL.startsWith("PASTE")) {
+
       wall.replaceChildren();
 
       const message = document.createElement("p");
+
       message.className = "empty";
-      message.textContent = "Not connected yet: paste the project URL and key into index.html.";
+      message.textContent =
+        "Not connected yet: paste the project URL and key into index.html.";
 
       wall.append(message);
 
@@ -639,9 +787,10 @@
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     // All posts we know about, keyed by id.
+
     const posts = new Map();
 
-    // ---------- Main tab navigation ----------
+    // ==================== MAIN TAB NAVIGATION ====================
 
     const wallTab = document.getElementById("wall-tab");
     const createTab = document.getElementById("create-tab");
@@ -675,10 +824,7 @@
         confirmation.hidden = true;
       }
 
-      window.scrollTo({
-        top: 0,
-        behavior: "instant"
-      });
+      window.scrollTo(0, 0);
     }
 
     wallTab.addEventListener("click", () => {
@@ -689,7 +835,7 @@
       showTab("create");
     });
 
-    // Allow keyboard navigation between tabs.
+    // Keyboard navigation between tabs.
 
     for (const tab of [wallTab, createTab]) {
 
@@ -699,6 +845,7 @@
           event.key === "ArrowLeft" ||
           event.key === "ArrowRight"
         ) {
+
           event.preventDefault();
 
           if (tab === wallTab) {
@@ -723,10 +870,9 @@
         }
 
       });
-
     }
 
-    // ---------- Showing posts ----------
+    // ==================== SAFE LINKS ====================
 
     // Only allow real web links (blocks tricks like "javascript:" links).
 
@@ -743,6 +889,368 @@
       return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
     }
 
+    function createLink(url, label) {
+
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+
+      return a;
+    }
+
+    // ==================== YOUTUBE PREVIEWS ====================
+
+    function getYouTubeEmbed(link) {
+
+      const url = new URL(link);
+      const host = url.hostname.toLowerCase();
+
+      let videoId = null;
+
+      if (host === "youtu.be") {
+
+        videoId = url.pathname.split("/")[1];
+
+      } else if (
+        host === "youtube.com" ||
+        host === "www.youtube.com" ||
+        host === "m.youtube.com"
+      ) {
+
+        if (url.pathname === "/watch") {
+          videoId = url.searchParams.get("v");
+        } else if (
+          url.pathname.startsWith("/shorts/") ||
+          url.pathname.startsWith("/embed/")
+        ) {
+          videoId = url.pathname.split("/")[2];
+        }
+      }
+
+      if (
+        videoId &&
+        /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+      ) {
+        return "https://www.youtube-nocookie.com/embed/" + videoId;
+      }
+
+      return null;
+    }
+
+    // ==================== SPOTIFY PREVIEWS ====================
+
+    function getSpotifyEmbed(link) {
+
+      const url = new URL(link);
+
+      if (url.hostname !== "open.spotify.com") {
+        return null;
+      }
+
+      const parts = url.pathname.split("/").filter(Boolean);
+
+      if (parts[0] === "embed") {
+        parts.shift();
+      }
+
+      const type = parts[0];
+      const id = parts[1];
+
+      const supported = [
+        "track",
+        "album",
+        "playlist",
+        "episode",
+        "show"
+      ];
+
+      if (
+        supported.includes(type) &&
+        id &&
+        /^[a-zA-Z0-9]+$/.test(id)
+      ) {
+        return `https://open.spotify.com/embed/${type}/${id}`;
+      }
+
+      return null;
+    }
+
+    // ==================== EMBEDDED CONTENT ====================
+
+    function createIframe(url, title, type) {
+
+      const iframe = document.createElement("iframe");
+
+      iframe.src = url;
+      iframe.title = title;
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+      if (type === "video" || type === "music") {
+
+        // Only used with validated YouTube and Spotify embed URLs.
+
+        iframe.allow =
+          "encrypted-media; fullscreen; picture-in-picture";
+
+        iframe.allowFullscreen = true;
+
+      } else {
+
+        // Restrict what arbitrary embedded websites can do.
+
+        iframe.setAttribute("sandbox", "allow-scripts");
+        iframe.referrerPolicy = "no-referrer";
+      }
+
+      return iframe;
+    }
+
+    // ==================== EXPANDED PREVIEWS ====================
+
+    const dialog = document.getElementById("preview-dialog");
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogContent = document.getElementById("dialog-content");
+
+    function openPreview(post, link, type) {
+
+      dialogTitle.textContent = post.title;
+      dialogContent.replaceChildren();
+
+      if (type === "image") {
+
+        const img = document.createElement("img");
+
+        img.src = link;
+        img.alt = post.title;
+
+        dialogContent.append(img);
+
+      } else {
+
+        const iframe = createIframe(
+          link,
+          post.title,
+          type
+        );
+
+        dialogContent.append(iframe);
+      }
+
+      const originalLink = safeLink(post.link);
+
+      if (originalLink) {
+
+        dialogContent.append(
+          createLink(originalLink, "Open original ↗")
+        );
+      }
+
+      dialog.showModal();
+    }
+
+    document
+      .getElementById("close-preview")
+      .addEventListener("click", () => {
+        dialog.close();
+      });
+
+    dialog.addEventListener("close", () => {
+
+      // Stop videos and remove embedded content when closed.
+
+      dialogContent.replaceChildren();
+    });
+
+    dialog.addEventListener("click", event => {
+
+      if (event.target === dialog) {
+
+        const bounds = dialog.getBoundingClientRect();
+
+        if (
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom
+        ) {
+          dialog.close();
+        }
+      }
+    });
+
+    // ==================== IMAGE PREVIEWS ====================
+
+    function createImagePreview(post, link) {
+
+      const preview = document.createElement("div");
+      preview.className = "preview";
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "image-preview";
+      button.setAttribute("aria-label", "Enlarge image");
+
+      const img = document.createElement("img");
+
+      img.src = link;
+      img.alt = post.title;
+      img.loading = "lazy";
+
+      button.append(img);
+
+      button.addEventListener("click", () => {
+        openPreview(post, link, "image");
+      });
+
+      preview.append(button);
+
+      // If the image cannot load, keep the original link available.
+
+      img.addEventListener("error", () => {
+
+        const message = document.createElement("p");
+
+        message.className = "empty";
+        message.textContent =
+          "Image preview unavailable. Open the original link below.";
+
+        preview.replaceChildren(message);
+      });
+
+      return preview;
+    }
+
+    // ==================== WEBSITE AND MEDIA PREVIEWS ====================
+
+    function createEmbeddedPreview(post, link, type) {
+
+      const preview = document.createElement("div");
+
+      preview.className = `preview ${type}-preview`;
+
+      const toolbar = document.createElement("div");
+      toolbar.className = "preview-toolbar";
+
+      const label = document.createElement("span");
+
+      label.textContent =
+        type === "video" ? "Video preview" :
+        type === "music" ? "Music preview" :
+        "Website preview";
+
+      const expand = document.createElement("button");
+
+      expand.type = "button";
+      expand.className = "preview-button";
+      expand.textContent = "Expand ⤢";
+
+      expand.addEventListener("click", () => {
+        openPreview(post, link, type);
+      });
+
+      toolbar.append(label, expand);
+
+      const iframe = createIframe(
+        link,
+        post.title,
+        type
+      );
+
+      preview.append(toolbar, iframe);
+
+      return preview;
+    }
+
+    // Choose the appropriate preview for each post.
+
+    function createPreview(post, link) {
+
+      if (!link) {
+        return null;
+      }
+
+      // Try image links directly, including links without file extensions.
+
+      if (post.kind === "image" || looksLikeImage(link)) {
+        return createImagePreview(post, link);
+      }
+
+      const youtube = getYouTubeEmbed(link);
+
+      if (youtube) {
+        return createEmbeddedPreview(post, youtube, "video");
+      }
+
+      const spotify = getSpotifyEmbed(link);
+
+      if (spotify) {
+        return createEmbeddedPreview(post, spotify, "music");
+      }
+
+      // Show websites directly inside the wall.
+
+      if (post.kind === "data" || post.kind === "other") {
+        return createEmbeddedPreview(post, link, "website");
+      }
+
+      return null;
+    }
+
+    // ==================== EXPANDABLE TEXT ====================
+
+    function addPostBody(card, post) {
+
+      if (!post.body) {
+        return;
+      }
+
+      const body = document.createElement("p");
+
+      body.className = "body";
+      body.textContent = post.body;
+
+      card.append(body);
+
+      // Keep longer posts compact.
+
+      if (
+        post.body.length > 250 ||
+        post.body.split("\n").length > 5
+      ) {
+
+        body.classList.add("story-text");
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "read-more";
+        button.textContent = "Read more";
+        button.setAttribute("aria-expanded", "false");
+
+        button.addEventListener("click", () => {
+
+          const expanded = body.classList.toggle("expanded");
+
+          button.textContent =
+            expanded ? "Read less" : "Read more";
+
+          button.setAttribute(
+            "aria-expanded",
+            String(expanded)
+          );
+        });
+
+        card.append(button);
+      }
+    }
+
+    // ==================== RENDER INDIVIDUAL POSTS ====================
+
     // Build ONE post card. Notice we use textContent, never innerHTML,
     // for anything a user typed. (Ask in class: why does that matter?)
 
@@ -752,48 +1260,50 @@
       card.className = "post";
 
       const kind = document.createElement("span");
+
       kind.className = "kind";
-      kind.textContent = post.kind;
+
+      const category = categories.find(
+        item => item.key === post.kind
+      );
+
+      kind.textContent = category ? category.label : post.kind;
+
       card.append(kind);
 
       const title = document.createElement("h3");
+
       title.textContent = post.title;
+
       card.append(title);
 
       const link = post.link ? safeLink(post.link) : null;
 
-      if (link && post.kind === "image" && looksLikeImage(link)) {
+      // Add image, website, video or music preview.
 
-        const img = document.createElement("img");
+      const preview = createPreview(post, link);
 
-        img.src = link;
-        img.alt = post.title;
-        img.loading = "lazy";
-
-        card.append(img);
+      if (preview) {
+        card.append(preview);
       }
 
-      if (post.body) {
+      // Add text or expandable story.
 
-        const body = document.createElement("p");
+      addPostBody(card, post);
 
-        body.className = "body";
-        body.textContent = post.body;
-
-        card.append(body);
-      }
+      // Always provide the original link as an alternative.
 
       if (link) {
 
-        const a = document.createElement("a");
+        const label =
+          post.kind === "image" ? "Open original image ↗" :
+          post.kind === "data" ? "Open website ↗" :
+          "Open original ↗";
 
-        a.href = link;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "Open ↗";
-
-        card.append(a);
+        card.append(createLink(link, label));
       }
+
+      // Author, date and like button.
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
@@ -820,31 +1330,14 @@
       return card;
     }
 
-    // ---------- Category organization ----------
-
-    // Display categories without changing the stored database values.
+    // ==================== CATEGORIES ====================
 
     const categories = [
-      {
-        key: "story",
-        label: "Stories"
-      },
-      {
-        key: "song",
-        label: "Songs / Videos"
-      },
-      {
-        key: "image",
-        label: "Images"
-      },
-      {
-        key: "data",
-        label: "Data websites"
-      },
-      {
-        key: "other",
-        label: "Other"
-      }
+      { key: "story", label: "Stories" },
+      { key: "song", label: "Songs / Videos" },
+      { key: "image", label: "Images" },
+      { key: "data", label: "Data websites" },
+      { key: "other", label: "Other" }
     ];
 
     let activeCategory = "all";
@@ -852,19 +1345,15 @@
     const filters = document.getElementById("category-filters");
     const filterButtons = new Map();
 
-    // ---------- Sorting options ----------
+    // ==================== SORTING ====================
 
     const sortSelect = document.getElementById("sort-order");
 
-    sortSelect.addEventListener("change", () => {
-      drawWall();
-    });
+    sortSelect.addEventListener("change", drawWall);
 
     function sortPosts(postList) {
 
       return [...postList].sort((a, b) => {
-
-        // Sort by number of likes if Most liked is selected.
 
         if (sortSelect.value === "liked") {
 
@@ -876,15 +1365,11 @@
           }
         }
 
-        // Newest first by default.
-        // Also use the date to break ties.
-
         return new Date(b.created_at) - new Date(a.created_at);
-
       });
     }
 
-    // ---------- Category filter buttons ----------
+    // ==================== CATEGORY FILTERS ====================
 
     for (const category of [
       { key: "all", label: "All posts" },
@@ -906,14 +1391,13 @@
         activeCategory = category.key;
 
         drawWall();
-
       });
 
       filters.append(button);
       filterButtons.set(category.key, button);
     }
 
-    // ---------- Draw the organized and sorted wall ----------
+    // ==================== DRAW THE WALL ====================
 
     function drawWall() {
 
@@ -959,23 +1443,24 @@
           post => post.kind === category.key
         );
 
-        // Hide empty categories in the All posts view.
-
         if (!matching.length && activeCategory === "all") {
           continue;
         }
 
         const section = document.createElement("section");
+
         section.className = "category-section";
 
         const heading = document.createElement("h2");
 
         heading.className = "category-heading";
-        heading.textContent = `${category.label} (${matching.length})`;
+        heading.textContent =
+          `${category.label} (${matching.length})`;
 
         section.append(heading);
 
         const grid = document.createElement("div");
+
         grid.className = "category-grid";
 
         for (const post of matching) {
@@ -1007,7 +1492,7 @@
       }
     }
 
-    // ---------- Talking to the database ----------
+    // ==================== TALKING TO THE DATABASE ====================
 
     async function loadPosts() {
 
@@ -1065,7 +1550,7 @@
       }
     }
 
-    // ---------- Submit a new post ----------
+    // ==================== SUBMIT A NEW POST ====================
 
     form.addEventListener("submit", async (event) => {
 
@@ -1084,6 +1569,17 @@
         body:   document.getElementById("body").value.trim() || null,
         link:   document.getElementById("link").value.trim() || null,
       };
+
+      // Validate links before submitting.
+
+      if (newPost.link && !safeLink(newPost.link)) {
+
+        button.disabled = false;
+        statusEl.className = "error";
+        statusEl.textContent = "Please enter a valid https:// link.";
+
+        return;
+      }
 
       const { data, error } = await db.from("posts").insert(newPost).select().single();
 
@@ -1107,26 +1603,22 @@
         (f) => (document.getElementById(f).value = "")
       );
 
-      // Reset the gallery to show all categories, newest first.
-
       activeCategory = "all";
       sortSelect.value = "newest";
 
       drawWall();
 
-      // Automatically return to the Showcase Wall.
+      // Return to the wall after posting.
 
       showTab("wall");
 
-      // Show a confirmation message.
+      confirmation.textContent =
+        "Your post was successfully added to the showcase!";
 
-      confirmation.textContent = "Your post was successfully added to the showcase!";
       confirmation.hidden = false;
-
       statusEl.textContent = "";
 
       wallTab.focus();
-
     });
 
     // ---------- Live updates ----------
