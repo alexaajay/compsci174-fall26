@@ -6,10 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexa's Showcase Wall</title>
 
-  <!-- =====================================================================
-       STYLE (CSS) — this controls how everything LOOKS.
-       Easiest place to start: change the colors and fonts in :root below.
-       ===================================================================== -->
   <style>
     :root {
       --bg: #F4FAFC;
@@ -38,8 +34,15 @@
       border-bottom: 4px solid #C2E7E1;
     }
 
-    header h1 { margin: 0; font-size: 2.2rem; }
-    header p { margin: .25rem 0 0; color: var(--muted); }
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: .25rem 0 0;
+      color: var(--muted);
+    }
 
     main {
       max-width: 1100px;
@@ -52,10 +55,17 @@
     }
 
     @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; }
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      form {
+        position: static;
+      }
     }
 
-    /* ---------- The "new post" form ---------- */
+    /* ---------- New post form ---------- */
+
     form {
       background: var(--card);
       padding: 1.25rem;
@@ -134,37 +144,131 @@
       margin-top: .5rem;
     }
 
-    #status.error { color: #b91c1c; }
+    #status.error {
+      color: #b91c1c;
+    }
 
-    /* ---------- The wall of posts ---------- */
+    /* ---------- Gallery ---------- */
+
+    .gallery {
+      min-width: 0;
+    }
+
+    /* ---------- Sorting controls ---------- */
+
+    .gallery-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-bottom: 1rem;
+      padding: .85rem 1rem;
+      background: #FFFFFF;
+      border: 1px solid #B8D8EB;
+      border-radius: var(--radius);
+    }
+
+    .gallery-toolbar h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .sort-controls label {
+      margin: 0;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .sort-controls select {
+      width: auto;
+      background: #D6E5F5;
+      border: 1px solid #B8D8EB;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sort-controls select:hover {
+      background: #C2E7E1;
+    }
+
+    /* ---------- Category navigation ---------- */
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-filters button {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid #B8D8EB;
+      font-size: .85rem;
+    }
+
+    .category-filters button:hover {
+      background: #D6E5F5;
+    }
+
+    .category-filters button[aria-pressed="true"] {
+      background: #35677C;
+      color: white;
+    }
+
+    /* ---------- Category sections ---------- */
+
     #wall {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .category-section {
+      --category: #B8D8EB;
+      min-width: 0;
+    }
+
+    .category-heading {
+      background: var(--category);
+      border-radius: 10px;
+      padding: .65rem 1rem;
+      margin: 0 0 .75rem;
+      font-size: 1.1rem;
+    }
+
+    .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 260px), 1fr)
+      );
       gap: 1rem;
     }
 
+    /* ---------- Individual post cards ---------- */
+
     .post {
-      background: #D6E5F5;
+      background: var(--card);
       border-radius: var(--radius);
       padding: 1rem 1.1rem;
       box-shadow: 0 1px 3px rgba(0,0,0,.08);
       display: flex;
       flex-direction: column;
       gap: .4rem;
-      border: 1px solid #D6E5F5;
-    }
-
-    /* Alternating coastal pastel colors */
-    .post:nth-child(4n+2) {
-      background: #C2E7E1;
-    }
-
-    .post:nth-child(4n+3) {
-      background: #F5E6CC;
-    }
-
-    .post:nth-child(4n+4) {
-      background: #E4D7F2;
+      border: 1px solid var(--category);
+      border-top: 5px solid var(--category);
+      overflow-wrap: anywhere;
+      min-width: 0;
     }
 
     .post .kind {
@@ -175,7 +279,7 @@
       font-weight: 700;
       padding: .15rem .55rem;
       border-radius: 999px;
-      background: #FFFFFF;
+      background: var(--category);
       color: #39596D;
     }
 
@@ -191,7 +295,10 @@
 
     .post img {
       width: 100%;
+      max-height: 320px;
+      object-fit: contain;
       border-radius: 8px;
+      background: #F4FAFC;
     }
 
     .post a {
@@ -225,20 +332,28 @@
       text-align: center;
       grid-column: 1 / -1;
     }
+
+    @media (max-width: 800px) {
+      form {
+        position: static;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <!-- =====================================================================
        STRUCTURE (HTML) — this is WHAT is on the page.
        ===================================================================== -->
+
   <header>
-    <!-- TRY: make this your own title -->
     <h1>Alexa's Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
   </header>
 
   <main>
+
     <form id="post-form">
       <h2>Add your work</h2>
 
@@ -246,8 +361,10 @@
       <input id="author" maxlength="30" required />
 
       <label for="kind">What is it?</label>
+
       <!-- DATABASE: do not change the value="..." parts. The database only
            accepts these five values. You CAN change the visible words. -->
+
       <select id="kind">
         <option value="story">Story</option>
         <option value="song">Song / video</option>
@@ -269,15 +386,47 @@
       <div id="status"></div>
     </form>
 
-    <section id="wall">
-      <p class="empty">Loading…</p>
-    </section>
+    <!-- Gallery with sorting and category filters -->
+
+    <div class="gallery">
+
+      <!-- Sorting dropdown -->
+
+      <div class="gallery-toolbar">
+        <h2>Explore the showcase</h2>
+
+        <div class="sort-controls">
+          <label for="sort-order">Sort by:</label>
+
+          <select id="sort-order">
+            <option value="newest">Newest first</option>
+            <option value="liked">Most liked</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category filters -->
+
+      <nav
+        id="category-filters"
+        class="category-filters"
+        aria-label="Filter posts by category">
+      </nav>
+
+      <section id="wall" aria-live="polite">
+        <p class="empty">Loading…</p>
+      </section>
+
+    </div>
+
   </main>
 
   <!-- =====================================================================
        BEHAVIOR (JavaScript) — this is what the page DOES.
        ===================================================================== -->
+
   <script type="module">
+
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
     // -----------------------------------------------------------------
@@ -289,6 +438,7 @@
     // SHARED class database. (Yes, it's fine that this key is public —
     // ask in class why!)
     // ------------------------------------------------------------------
+
     const SUPABASE_URL = "https://bpairtdwmmvhvzicysyg.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Tqgj-0TD68-Q5d5bZHWPzw_PNMooDjR";
 
@@ -324,6 +474,7 @@
 
     // Build ONE post card. Notice we use textContent, never innerHTML,
     // for anything a user typed. (Ask in class: why does that matter?)
+
     function renderPost(post) {
       const card = document.createElement("article");
       card.className = "post";
@@ -338,6 +489,7 @@
       card.append(title);
 
       const link = post.link ? safeLink(post.link) : null;
+
       if (link && post.kind === "image" && looksLikeImage(link)) {
         const img = document.createElement("img");
         img.src = link;
@@ -364,7 +516,12 @@
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
-      const when = new Date(post.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+
+      const when = new Date(post.created_at).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+
       who.textContent = `${post.author} · ${when}`;
 
       const likeBtn = document.createElement("button");
@@ -374,21 +531,207 @@
 
       footer.append(who, likeBtn);
       card.append(footer);
+
       return card;
     }
 
-    // Redraw the whole wall, newest first.
-    // TRY: sort by likes instead, or filter by kind.
-    function drawWall() {
-      const sorted = [...posts.values()].sort(
-        (a, b) => new Date(b.created_at) - new Date(a.created_at)
-      );
-      wall.replaceChildren();
-      if (sorted.length === 0) {
-        wall.innerHTML = '<p class="empty">No posts yet. Be the first!</p>';
-        return;
+    // ---------- Category organization ----------
+
+    // Display categories without changing the stored database values.
+
+    const categories = [
+      {
+        key: "story",
+        label: "Stories",
+        color: "#D6E5F5"
+      },
+      {
+        key: "song",
+        label: "Songs / Videos",
+        color: "#E4D7F2"
+      },
+      {
+        key: "image",
+        label: "Images",
+        color: "#C2E7E1"
+      },
+      {
+        key: "data",
+        label: "Data websites",
+        color: "#F5E6CC"
+      },
+      {
+        key: "other",
+        label: "Other",
+        color: "#B8D8EB"
       }
-      for (const post of sorted) wall.append(renderPost(post));
+    ];
+
+    // Show all categories when the page first opens.
+
+    let activeCategory = "all";
+
+    const filters = document.getElementById("category-filters");
+    const filterButtons = new Map();
+
+    // ---------- Sorting options ----------
+
+    const sortSelect = document.getElementById("sort-order");
+
+    // Redraw the wall whenever the sorting option changes.
+
+    sortSelect.addEventListener("change", () => {
+      drawWall();
+    });
+
+    // Sort posts by the selected option.
+
+    function sortPosts(postList) {
+
+      return [...postList].sort((a, b) => {
+
+        // If Most liked is selected, compare the number of likes.
+
+        if (sortSelect.value === "liked") {
+          const likeDifference =
+            Number(b.likes || 0) - Number(a.likes || 0);
+
+          if (likeDifference !== 0) {
+            return likeDifference;
+          }
+        }
+
+        // Sort newest first by default.
+        // Also use the date to break ties between equally liked posts.
+
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+    }
+
+    // ---------- Category filter buttons ----------
+
+    for (const category of [
+      { key: "all", label: "All posts" },
+      ...categories
+    ]) {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = category.label;
+
+      button.setAttribute(
+        "aria-pressed",
+        String(category.key === activeCategory)
+      );
+
+      button.addEventListener("click", () => {
+        activeCategory = category.key;
+        drawWall();
+      });
+
+      filters.append(button);
+      filterButtons.set(category.key, button);
+    }
+
+    // ---------- Draw the organized and sorted wall ----------
+
+    function drawWall() {
+
+      // Apply the selected sorting option.
+
+      const sorted = sortPosts(posts.values());
+
+      // Update the number of posts shown on each filter button.
+
+      for (const category of [
+        { key: "all", label: "All posts" },
+        ...categories
+      ]) {
+
+        const button = filterButtons.get(category.key);
+
+        const count = category.key === "all"
+          ? sorted.length
+          : sorted.filter(post => post.kind === category.key).length;
+
+        button.textContent = `${category.label} (${count})`;
+
+        button.setAttribute(
+          "aria-pressed",
+          String(category.key === activeCategory)
+        );
+      }
+
+      wall.replaceChildren();
+
+      // Create a separate section for each category.
+
+      for (const category of categories) {
+
+        if (
+          activeCategory !== "all" &&
+          activeCategory !== category.key
+        ) {
+          continue;
+        }
+
+        const matching = sorted.filter(
+          post => post.kind === category.key
+        );
+
+        // Hide empty categories in the All posts view.
+
+        if (!matching.length && activeCategory === "all") {
+          continue;
+        }
+
+        const section = document.createElement("section");
+        section.className = "category-section";
+
+        section.style.setProperty(
+          "--category",
+          category.color
+        );
+
+        // Category heading and post count.
+
+        const heading = document.createElement("h2");
+        heading.className = "category-heading";
+        heading.textContent = `${category.label} (${matching.length})`;
+
+        section.append(heading);
+
+        // Create a grid of sorted posts within the category.
+
+        const grid = document.createElement("div");
+        grid.className = "category-grid";
+
+        for (const post of matching) {
+          grid.append(renderPost(post));
+        }
+
+        // Display a message if the selected category is empty.
+
+        if (!matching.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No posts in this category yet.";
+          grid.append(empty);
+        }
+
+        section.append(grid);
+        wall.append(section);
+      }
+
+      // Display a message if the entire wall is empty.
+
+      if (!wall.children.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No posts yet. Be the first!";
+        wall.append(empty);
+      }
     }
 
     // ---------- Talking to the database ----------
@@ -408,26 +751,46 @@
         wall.append(p);
         return;
       }
+
       posts.clear();
-      for (const post of data) posts.set(post.id, post);
+
+      for (const post of data) {
+        posts.set(post.id, post);
+      }
+
       drawWall();
     }
 
     async function likePost(id, btn) {
       btn.disabled = true;
+
       // "rpc" calls a function that lives inside the database.
       // We can't just change the likes number directly — the database
       // doesn't allow updates. (Why might that be a good rule?)
+
       const { data, error } = await db.rpc("like_post", { post_id: id });
+
       btn.disabled = false;
-      if (error) { alert("Couldn't like: " + error.message); return; }
+
+      if (error) {
+        alert("Couldn't like: " + error.message);
+        return;
+      }
+
       const post = posts.get(id);
-      if (post) { post.likes = data; drawWall(); }
+
+      if (post) {
+        post.likes = data;
+        drawWall();
+      }
     }
 
     form.addEventListener("submit", async (event) => {
-      event.preventDefault();   // stop the browser from reloading the page
+
+      event.preventDefault();
+
       const button = form.querySelector("button");
+
       button.disabled = true;
       statusEl.className = "";
       statusEl.textContent = "Posting…";
@@ -441,6 +804,7 @@
       };
 
       const { data, error } = await db.from("posts").insert(newPost).select().single();
+
       button.disabled = false;
 
       if (error) {
@@ -448,9 +812,12 @@
         statusEl.textContent = "Didn't work: " + error.message;
         return;
       }
+
       statusEl.textContent = "Posted! 🎉";
+
       posts.set(data.id, data);
       drawWall();
+
       // Keep the name, clear the rest.
       ["title", "body", "link"].forEach((f) => (document.getElementById(f).value = ""));
     });
@@ -458,6 +825,7 @@
     // ---------- Live updates ----------
     // When ANYONE in class posts or likes, the database tells every open
     // page, so the wall updates without refreshing.
+
     db.channel("wall")
       .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (change) => {
         if (change.eventType === "DELETE") posts.delete(change.old.id);
@@ -467,6 +835,7 @@
       .subscribe();
 
     loadPosts();
+
   </script>
 </body>
 </html>
