@@ -32,6 +32,10 @@
       line-height: 1.5;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     /* ---------- Header ---------- */
 
     header {
@@ -53,46 +57,87 @@
       color: var(--muted);
     }
 
+    /* ---------- Main navigation tabs ---------- */
+
+    .main-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: .75rem 1rem;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-tabs button {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: .75rem 1.5rem;
+      font-size: .95rem;
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+    }
+
+    .main-tabs button:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .main-tabs button[aria-selected="true"] {
+      background: var(--blue);
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
     /* ---------- Main layout ---------- */
 
     main {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 1.5rem 1rem;
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 1.5rem;
-      align-items: start;
+      padding: 2rem 1.5rem;
     }
 
-    /* ---------- New post form ---------- */
+    .tab-panel {
+      width: 100%;
+    }
+
+    /* ---------- Create a Post page ---------- */
+
+    .create-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
     form {
       background: var(--card);
-      padding: 1.25rem;
+      padding: 2rem;
       border-radius: var(--radius);
       box-shadow: 0 2px 8px rgba(41,70,91,.04);
-      position: sticky;
-      top: 1rem;
       border: 1px solid var(--border);
     }
 
     form h2 {
-      margin-top: 0;
-      font-size: 1.2rem;
+      margin: 0;
+      font-size: 1.5rem;
       color: var(--ink);
+    }
+
+    .form-description {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: .4rem 0 1.5rem;
     }
 
     label {
       display: block;
       font-size: .85rem;
       font-weight: 600;
-      margin: .75rem 0 .25rem;
+      margin: 1rem 0 .35rem;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: .6rem .7rem;
+      padding: .7rem .8rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       font: inherit;
@@ -106,7 +151,7 @@
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 160px;
       resize: vertical;
     }
 
@@ -124,14 +169,20 @@
       transition: background .15s ease;
     }
 
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     button:disabled {
       opacity: .5;
       cursor: wait;
     }
 
     form button {
-      margin-top: 1rem;
+      margin-top: 1.5rem;
       width: 100%;
+      padding: .8rem;
       background: var(--accent);
       color: white;
     }
@@ -151,6 +202,17 @@
       color: #b91c1c;
     }
 
+    /* ---------- Submission confirmation ---------- */
+
+    .confirmation {
+      background: var(--green);
+      color: #3D655B;
+      border-radius: 8px;
+      padding: .8rem 1rem;
+      margin-bottom: 1rem;
+      font-size: .9rem;
+    }
+
     /* ---------- Gallery ---------- */
 
     .gallery {
@@ -166,15 +228,11 @@
       flex-wrap: wrap;
       gap: .75rem;
       margin-bottom: 1rem;
-      padding: .85rem 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
     }
 
     .gallery-toolbar h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.5rem;
       color: var(--ink);
     }
 
@@ -192,7 +250,7 @@
 
     .sort-controls select {
       width: auto;
-      background: var(--bg);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: .85rem;
@@ -235,7 +293,7 @@
     #wall {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 2rem;
     }
 
     .category-section {
@@ -245,8 +303,8 @@
     .category-heading {
       background: var(--blue);
       border-radius: 8px;
-      padding: .65rem 1rem;
-      margin: 0 0 .75rem;
+      padding: .75rem 1rem;
+      margin: 0 0 1rem;
       font-size: 1.1rem;
       font-weight: 600;
       color: var(--ink);
@@ -255,7 +313,7 @@
     .category-grid {
       display: grid;
       grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 260px), 1fr)
+        auto-fill, minmax(min(100%, 280px), 1fr)
       );
       gap: 1rem;
     }
@@ -265,11 +323,11 @@
     .post {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 1rem 1.1rem;
+      padding: 1.25rem;
       box-shadow: 0 2px 8px rgba(41,70,91,.04);
       display: flex;
       flex-direction: column;
-      gap: .5rem;
+      gap: .6rem;
       border: 1px solid var(--border);
       overflow-wrap: anywhere;
       min-width: 0;
@@ -289,7 +347,7 @@
 
     .post h3 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--ink);
     }
 
@@ -300,7 +358,7 @@
 
     .post img {
       width: 100%;
-      max-height: 320px;
+      max-height: 350px;
       object-fit: contain;
       border-radius: 8px;
       background: var(--bg);
@@ -339,24 +397,46 @@
       color: var(--muted);
       text-align: center;
       grid-column: 1 / -1;
+      padding: 1rem;
     }
 
     /* ---------- Mobile layout ---------- */
 
-    @media (max-width: 800px) {
+    @media (max-width: 600px) {
       main {
-        grid-template-columns: 1fr;
-      }
-
-      form {
-        position: static;
+        padding: 1.25rem 1rem;
       }
 
       header h1 {
         font-size: 1.8rem;
       }
-    }
 
+      header p {
+        font-size: .9rem;
+      }
+
+      .main-tabs {
+        gap: .5rem;
+      }
+
+      .main-tabs button {
+        flex: 1;
+        padding: .65rem .5rem;
+        font-size: .85rem;
+      }
+
+      form {
+        padding: 1.25rem;
+      }
+
+      .gallery-toolbar h2 {
+        font-size: 1.25rem;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -371,68 +451,151 @@
     <p>Stories, songs, images and data sites made this semester.</p>
   </header>
 
+  <!-- ---------- Main navigation tabs ---------- -->
+
+  <nav
+    class="main-tabs"
+    role="tablist"
+    aria-label="Main navigation">
+
+    <button
+      id="wall-tab"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      aria-controls="wall-panel"
+      tabindex="0">
+      Showcase Wall
+    </button>
+
+    <button
+      id="create-tab"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls="create-panel"
+      tabindex="-1">
+      + Create a Post
+    </button>
+
+  </nav>
+
   <main>
 
-    <form id="post-form">
-      <h2>Add your work</h2>
+    <!-- ==========================================
+         TAB 1: SHOWCASE WALL
+         ========================================== -->
 
-      <label for="author">First name</label>
-      <input id="author" maxlength="30" required />
+    <section
+      id="wall-panel"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="wall-tab">
 
-      <label for="kind">What is it?</label>
+      <div class="gallery">
 
-      <!-- DATABASE: do not change the value="..." parts. The database only
-           accepts these five values. You CAN change the visible words. -->
-
-      <select id="kind">
-        <option value="story">Story</option>
-        <option value="song">Song / video</option>
-        <option value="image">Image</option>
-        <option value="data">Data website</option>
-        <option value="other">Other</option>
-      </select>
-
-      <label for="title">Title</label>
-      <input id="title" maxlength="100" required />
-
-      <label for="body">Text (optional — an excerpt, a description…)</label>
-      <textarea id="body" maxlength="2000"></textarea>
-
-      <label for="link">Link (optional, must start with https://)</label>
-      <input id="link" type="url" maxlength="500" placeholder="https://…" />
-
-      <button type="submit">Post to the wall</button>
-      <div id="status"></div>
-    </form>
-
-    <!-- Gallery with sorting and category filters -->
-
-    <div class="gallery">
-
-      <div class="gallery-toolbar">
-        <h2>Explore the showcase</h2>
-
-        <div class="sort-controls">
-          <label for="sort-order">Sort by:</label>
-
-          <select id="sort-order">
-            <option value="newest">Newest first</option>
-            <option value="liked">Most liked</option>
-          </select>
+        <div
+          id="confirmation"
+          class="confirmation"
+          role="status"
+          hidden>
         </div>
+
+        <div class="gallery-toolbar">
+
+          <h2>Explore the showcase</h2>
+
+          <div class="sort-controls">
+            <label for="sort-order">Sort by:</label>
+
+            <select id="sort-order">
+              <option value="newest">Newest first</option>
+              <option value="liked">Most liked</option>
+            </select>
+          </div>
+
+        </div>
+
+        <nav
+          id="category-filters"
+          class="category-filters"
+          aria-label="Filter posts by category">
+        </nav>
+
+        <section id="wall" aria-live="polite">
+          <p class="empty">Loading…</p>
+        </section>
+
       </div>
 
-      <nav
-        id="category-filters"
-        class="category-filters"
-        aria-label="Filter posts by category">
-      </nav>
+    </section>
 
-      <section id="wall" aria-live="polite">
-        <p class="empty">Loading…</p>
-      </section>
+    <!-- ==========================================
+         TAB 2: CREATE A POST
+         ========================================== -->
 
-    </div>
+    <section
+      id="create-panel"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="create-tab"
+      hidden>
+
+      <div class="create-container">
+
+        <form id="post-form">
+
+          <h2>Add your work</h2>
+
+          <p class="form-description">
+            Share your creative projects with the class.
+          </p>
+
+          <label for="author">First name</label>
+          <input id="author" maxlength="30" required />
+
+          <label for="kind">What is it?</label>
+
+          <!-- DATABASE: do not change the value="..." parts. The database only
+               accepts these five values. You CAN change the visible words. -->
+
+          <select id="kind">
+            <option value="story">Story</option>
+            <option value="song">Song / video</option>
+            <option value="image">Image</option>
+            <option value="data">Data website</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label for="title">Title</label>
+          <input id="title" maxlength="100" required />
+
+          <label for="body">
+            Text (optional — an excerpt, a description…)
+          </label>
+
+          <textarea id="body" maxlength="2000"></textarea>
+
+          <label for="link">
+            Link (optional, must start with https://)
+          </label>
+
+          <input
+            id="link"
+            type="url"
+            maxlength="500"
+            placeholder="https://…"
+          />
+
+          <button type="submit">Post to the wall</button>
+
+          <div id="status" role="status"></div>
+
+        </form>
+
+      </div>
+
+    </section>
 
   </main>
 
@@ -478,9 +641,95 @@
     // All posts we know about, keyed by id.
     const posts = new Map();
 
+    // ---------- Main tab navigation ----------
+
+    const wallTab = document.getElementById("wall-tab");
+    const createTab = document.getElementById("create-tab");
+
+    const wallPanel = document.getElementById("wall-panel");
+    const createPanel = document.getElementById("create-panel");
+
+    const confirmation = document.getElementById("confirmation");
+
+    function showTab(tabName) {
+
+      const showingWall = tabName === "wall";
+
+      wallPanel.hidden = !showingWall;
+      createPanel.hidden = showingWall;
+
+      wallTab.setAttribute(
+        "aria-selected",
+        String(showingWall)
+      );
+
+      createTab.setAttribute(
+        "aria-selected",
+        String(!showingWall)
+      );
+
+      wallTab.tabIndex = showingWall ? 0 : -1;
+      createTab.tabIndex = showingWall ? -1 : 0;
+
+      if (!showingWall) {
+        confirmation.hidden = true;
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+    }
+
+    wallTab.addEventListener("click", () => {
+      showTab("wall");
+    });
+
+    createTab.addEventListener("click", () => {
+      showTab("create");
+    });
+
+    // Allow keyboard navigation between tabs.
+
+    for (const tab of [wallTab, createTab]) {
+
+      tab.addEventListener("keydown", event => {
+
+        if (
+          event.key === "ArrowLeft" ||
+          event.key === "ArrowRight"
+        ) {
+          event.preventDefault();
+
+          if (tab === wallTab) {
+            showTab("create");
+            createTab.focus();
+          } else {
+            showTab("wall");
+            wallTab.focus();
+          }
+        }
+
+        if (event.key === "Home") {
+          event.preventDefault();
+          showTab("wall");
+          wallTab.focus();
+        }
+
+        if (event.key === "End") {
+          event.preventDefault();
+          showTab("create");
+          createTab.focus();
+        }
+
+      });
+
+    }
+
     // ---------- Showing posts ----------
 
     // Only allow real web links (blocks tricks like "javascript:" links).
+
     function safeLink(url) {
       try {
         const u = new URL(url);
@@ -498,6 +747,7 @@
     // for anything a user typed. (Ask in class: why does that matter?)
 
     function renderPost(post) {
+
       const card = document.createElement("article");
       card.className = "post";
 
@@ -513,26 +763,35 @@
       const link = post.link ? safeLink(post.link) : null;
 
       if (link && post.kind === "image" && looksLikeImage(link)) {
+
         const img = document.createElement("img");
+
         img.src = link;
         img.alt = post.title;
         img.loading = "lazy";
+
         card.append(img);
       }
 
       if (post.body) {
+
         const body = document.createElement("p");
+
         body.className = "body";
         body.textContent = post.body;
+
         card.append(body);
       }
 
       if (link) {
+
         const a = document.createElement("a");
+
         a.href = link;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = "Open ↗";
+
         card.append(a);
       }
 
@@ -547,9 +806,13 @@
       who.textContent = `${post.author} · ${when}`;
 
       const likeBtn = document.createElement("button");
+
       likeBtn.className = "like";
       likeBtn.textContent = `♥ ${post.likes}`;
-      likeBtn.addEventListener("click", () => likePost(post.id, likeBtn));
+
+      likeBtn.addEventListener("click", () => {
+        likePost(post.id, likeBtn);
+      });
 
       footer.append(who, likeBtn);
       card.append(footer);
@@ -584,8 +847,6 @@
       }
     ];
 
-    // Show all categories when the page first opens.
-
     let activeCategory = "all";
 
     const filters = document.getElementById("category-filters");
@@ -595,21 +856,18 @@
 
     const sortSelect = document.getElementById("sort-order");
 
-    // Redraw the wall whenever the sorting option changes.
-
     sortSelect.addEventListener("change", () => {
       drawWall();
     });
-
-    // Sort posts by the selected option.
 
     function sortPosts(postList) {
 
       return [...postList].sort((a, b) => {
 
-        // If Most liked is selected, compare the number of likes.
+        // Sort by number of likes if Most liked is selected.
 
         if (sortSelect.value === "liked") {
+
           const likeDifference =
             Number(b.likes || 0) - Number(a.likes || 0);
 
@@ -618,10 +876,11 @@
           }
         }
 
-        // Sort newest first by default.
-        // Also use the date to break ties between equally liked posts.
+        // Newest first by default.
+        // Also use the date to break ties.
 
         return new Date(b.created_at) - new Date(a.created_at);
+
       });
     }
 
@@ -643,8 +902,11 @@
       );
 
       button.addEventListener("click", () => {
+
         activeCategory = category.key;
+
         drawWall();
+
       });
 
       filters.append(button);
@@ -655,11 +917,9 @@
 
     function drawWall() {
 
-      // Apply the selected sorting option.
-
       const sorted = sortPosts(posts.values());
 
-      // Update the number of posts shown on each filter button.
+      // Update category post counts.
 
       for (const category of [
         { key: "all", label: "All posts" },
@@ -670,7 +930,9 @@
 
         const count = category.key === "all"
           ? sorted.length
-          : sorted.filter(post => post.kind === category.key).length;
+          : sorted.filter(
+              post => post.kind === category.key
+            ).length;
 
         button.textContent = `${category.label} (${count})`;
 
@@ -706,15 +968,12 @@
         const section = document.createElement("section");
         section.className = "category-section";
 
-        // Category heading and post count.
-
         const heading = document.createElement("h2");
+
         heading.className = "category-heading";
         heading.textContent = `${category.label} (${matching.length})`;
 
         section.append(heading);
-
-        // Create a grid of sorted posts within the category.
 
         const grid = document.createElement("div");
         grid.className = "category-grid";
@@ -723,12 +982,13 @@
           grid.append(renderPost(post));
         }
 
-        // Display a message if the selected category is empty.
-
         if (!matching.length) {
+
           const empty = document.createElement("p");
+
           empty.className = "empty";
           empty.textContent = "No posts in this category yet.";
+
           grid.append(empty);
         }
 
@@ -736,12 +996,13 @@
         wall.append(section);
       }
 
-      // Display a message if the entire wall is empty.
-
       if (!wall.children.length) {
+
         const empty = document.createElement("p");
+
         empty.className = "empty";
         empty.textContent = "No posts yet. Be the first!";
+
         wall.append(empty);
       }
     }
@@ -749,6 +1010,7 @@
     // ---------- Talking to the database ----------
 
     async function loadPosts() {
+
       const { data, error } = await db
         .from("posts")
         .select("*")
@@ -756,11 +1018,14 @@
         .limit(200);
 
       if (error) {
+
         wall.replaceChildren();
 
         const p = document.createElement("p");
+
         p.className = "empty";
         p.textContent = "Couldn't load posts: " + error.message;
+
         wall.append(p);
 
         return;
@@ -776,6 +1041,7 @@
     }
 
     async function likePost(id, btn) {
+
       btn.disabled = true;
 
       // "rpc" calls a function that lives inside the database.
@@ -798,6 +1064,8 @@
         drawWall();
       }
     }
+
+    // ---------- Submit a new post ----------
 
     form.addEventListener("submit", async (event) => {
 
@@ -822,18 +1090,43 @@
       button.disabled = false;
 
       if (error) {
+
         statusEl.className = "error";
         statusEl.textContent = "Didn't work: " + error.message;
+
         return;
       }
 
-      statusEl.textContent = "Posted! 🎉";
+      statusEl.textContent = "Posted!";
 
       posts.set(data.id, data);
-      drawWall();
 
       // Keep the name, clear the rest.
-      ["title", "body", "link"].forEach((f) => (document.getElementById(f).value = ""));
+
+      ["title", "body", "link"].forEach(
+        (f) => (document.getElementById(f).value = "")
+      );
+
+      // Reset the gallery to show all categories, newest first.
+
+      activeCategory = "all";
+      sortSelect.value = "newest";
+
+      drawWall();
+
+      // Automatically return to the Showcase Wall.
+
+      showTab("wall");
+
+      // Show a confirmation message.
+
+      confirmation.textContent = "Your post was successfully added to the showcase!";
+      confirmation.hidden = false;
+
+      statusEl.textContent = "";
+
+      wallTab.focus();
+
     });
 
     // ---------- Live updates ----------
