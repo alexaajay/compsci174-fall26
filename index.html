@@ -186,12 +186,6 @@
       background: #345873;
     }
 
-    .hint {
-      color: var(--muted);
-      font-size: .8rem;
-      margin: .4rem 0;
-    }
-
     #status {
       font-size: .85rem;
       color: var(--muted);
@@ -340,9 +334,18 @@
     }
 
     .post a {
+      align-self: flex-start;
       color: var(--accent);
-      font-weight: 500;
+      background: var(--blue);
+      padding: .5rem .85rem;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 600;
       font-size: .85rem;
+    }
+
+    .post a:hover {
+      background: var(--green);
     }
 
     .post footer {
@@ -376,53 +379,14 @@
       padding: 1rem;
     }
 
-    /* ==================== CONTENT PREVIEWS ==================== */
+    /* ==================== WEBSITE PREVIEWS ==================== */
 
-    .preview {
+    .website-preview {
       width: 100%;
       overflow: hidden;
-      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    /* Image previews */
-
-    .image-preview {
-      display: block;
-      width: 100%;
-      padding: 0;
-      background: var(--bg);
       border-radius: 8px;
-      cursor: zoom-in;
-    }
-
-    .image-preview img {
-      display: block;
-      width: 100%;
-      max-height: 320px;
-      object-fit: contain;
-    }
-
-    /* Website and video previews */
-
-    .preview iframe {
-      display: block;
-      width: 100%;
-      border: none;
-      background: white;
-    }
-
-    .website-preview iframe {
-      height: 240px;
-    }
-
-    .video-preview iframe {
-      aspect-ratio: 16 / 9;
-    }
-
-    .music-preview iframe {
-      height: 152px;
+      background: var(--bg);
     }
 
     .preview-toolbar {
@@ -430,50 +394,46 @@
       align-items: center;
       justify-content: space-between;
       gap: .5rem;
-      padding: .5rem .7rem;
+      padding: .5rem .75rem;
       background: var(--blue);
-      font-size: .75rem;
       color: var(--muted);
+      font-size: .8rem;
     }
 
-    .preview-button,
-    .read-more {
+    .website-preview iframe {
+      display: block;
+      width: 100%;
+      height: 260px;
+      border: none;
+      background: white;
+    }
+
+    .preview-button {
       background: transparent;
       color: var(--accent);
-      padding: .25rem 0;
+      padding: .25rem;
       border-radius: 4px;
       font-size: .8rem;
       font-weight: 600;
     }
 
-    .preview-button:hover,
-    .read-more:hover {
+    .preview-button:hover {
       text-decoration: underline;
     }
 
-    /* Expandable stories */
-
-    .story-text {
-      display: -webkit-box;
-      -webkit-line-clamp: 5;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .preview-note {
+      font-size: .75rem;
+      color: var(--muted);
+      padding: .5rem .75rem;
+      margin: 0;
+      border-top: 1px solid var(--border);
     }
 
-    .story-text.expanded {
-      display: block;
-      overflow: visible;
-    }
-
-    .read-more {
-      align-self: flex-start;
-    }
-
-    /* ==================== EXPANDED PREVIEW ==================== */
+    /* ==================== EXPANDED WEBSITE PREVIEW ==================== */
 
     dialog {
-      width: min(1000px, 92vw);
-      max-height: 90vh;
+      width: min(1100px, 94vw);
+      max-height: 92vh;
       padding: 0;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -483,7 +443,7 @@
     }
 
     dialog::backdrop {
-      background: rgba(20, 40, 55, .65);
+      background: rgba(20, 40, 55, .6);
     }
 
     .dialog-header {
@@ -512,18 +472,10 @@
       padding: 1rem;
     }
 
-    #dialog-content img {
-      display: block;
-      max-width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      margin: 0 auto;
-    }
-
     #dialog-content iframe {
       display: block;
       width: 100%;
-      height: 65vh;
+      height: 70vh;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
@@ -532,11 +484,13 @@
       display: inline-block;
       margin-top: .75rem;
       color: var(--accent);
+      font-weight: 600;
     }
 
     /* ==================== MOBILE ==================== */
 
     @media (max-width: 600px) {
+
       main {
         padding: 1.25rem 1rem;
       }
@@ -569,6 +523,10 @@
 
       .category-grid {
         grid-template-columns: 1fr;
+      }
+
+      .website-preview iframe {
+        height: 220px;
       }
     }
 
@@ -634,12 +592,14 @@
         <h2>Explore the showcase</h2>
 
         <div class="sort-controls">
+
           <label for="sort-order">Sort by:</label>
 
           <select id="sort-order">
             <option value="newest">Newest first</option>
             <option value="liked">Most liked</option>
           </select>
+
         </div>
 
       </div>
@@ -710,11 +670,6 @@
             placeholder="https://…"
           />
 
-          <p class="hint">
-            Direct image links, websites, YouTube videos and
-            Spotify links can appear as previews on the wall.
-          </p>
-
           <button type="submit">Post to the wall</button>
 
           <div id="status" role="status"></div>
@@ -727,12 +682,15 @@
 
   </main>
 
-  <!-- ==================== EXPANDED PREVIEW WINDOW ==================== -->
+  <!-- ==================== EXPANDED WEBSITE PREVIEW ==================== -->
 
-  <dialog id="preview-dialog">
+  <dialog
+    id="preview-dialog"
+    aria-labelledby="dialog-title">
 
     <div class="dialog-header">
-      <h2 id="dialog-title">Preview</h2>
+
+      <h2 id="dialog-title">Website preview</h2>
 
       <button
         id="close-preview"
@@ -740,6 +698,7 @@
         type="button">
         Close ✕
       </button>
+
     </div>
 
     <div id="dialog-content"></div>
@@ -885,10 +844,6 @@
       }
     }
 
-    function looksLikeImage(url) {
-      return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
-    }
-
     function createLink(url, label) {
 
       const a = document.createElement("a");
@@ -901,153 +856,43 @@
       return a;
     }
 
-    // ==================== YOUTUBE PREVIEWS ====================
+    // ==================== WEBSITE PREVIEWS ====================
 
-    function getYouTubeEmbed(link) {
-
-      const url = new URL(link);
-      const host = url.hostname.toLowerCase();
-
-      let videoId = null;
-
-      if (host === "youtu.be") {
-
-        videoId = url.pathname.split("/")[1];
-
-      } else if (
-        host === "youtube.com" ||
-        host === "www.youtube.com" ||
-        host === "m.youtube.com"
-      ) {
-
-        if (url.pathname === "/watch") {
-          videoId = url.searchParams.get("v");
-        } else if (
-          url.pathname.startsWith("/shorts/") ||
-          url.pathname.startsWith("/embed/")
-        ) {
-          videoId = url.pathname.split("/")[2];
-        }
-      }
-
-      if (
-        videoId &&
-        /^[a-zA-Z0-9_-]{11}$/.test(videoId)
-      ) {
-        return "https://www.youtube-nocookie.com/embed/" + videoId;
-      }
-
-      return null;
-    }
-
-    // ==================== SPOTIFY PREVIEWS ====================
-
-    function getSpotifyEmbed(link) {
-
-      const url = new URL(link);
-
-      if (url.hostname !== "open.spotify.com") {
-        return null;
-      }
-
-      const parts = url.pathname.split("/").filter(Boolean);
-
-      if (parts[0] === "embed") {
-        parts.shift();
-      }
-
-      const type = parts[0];
-      const id = parts[1];
-
-      const supported = [
-        "track",
-        "album",
-        "playlist",
-        "episode",
-        "show"
-      ];
-
-      if (
-        supported.includes(type) &&
-        id &&
-        /^[a-zA-Z0-9]+$/.test(id)
-      ) {
-        return `https://open.spotify.com/embed/${type}/${id}`;
-      }
-
-      return null;
-    }
-
-    // ==================== EMBEDDED CONTENT ====================
-
-    function createIframe(url, title, type) {
+    function createWebsiteFrame(link, title) {
 
       const iframe = document.createElement("iframe");
 
-      iframe.src = url;
+      iframe.src = link;
       iframe.title = title;
       iframe.loading = "lazy";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.referrerPolicy = "no-referrer";
 
-      if (type === "video" || type === "music") {
+      // Restrict permissions for embedded external websites.
 
-        // Only used with validated YouTube and Spotify embed URLs.
-
-        iframe.allow =
-          "encrypted-media; fullscreen; picture-in-picture";
-
-        iframe.allowFullscreen = true;
-
-      } else {
-
-        // Restrict what arbitrary embedded websites can do.
-
-        iframe.setAttribute("sandbox", "allow-scripts");
-        iframe.referrerPolicy = "no-referrer";
-      }
+      iframe.setAttribute("sandbox", "allow-scripts");
 
       return iframe;
     }
-
-    // ==================== EXPANDED PREVIEWS ====================
 
     const dialog = document.getElementById("preview-dialog");
     const dialogTitle = document.getElementById("dialog-title");
     const dialogContent = document.getElementById("dialog-content");
 
-    function openPreview(post, link, type) {
+    function openWebsitePreview(post, link) {
 
       dialogTitle.textContent = post.title;
+
       dialogContent.replaceChildren();
 
-      if (type === "image") {
+      const iframe = createWebsiteFrame(link, post.title);
 
-        const img = document.createElement("img");
+      iframe.loading = "eager";
 
-        img.src = link;
-        img.alt = post.title;
+      dialogContent.append(iframe);
 
-        dialogContent.append(img);
-
-      } else {
-
-        const iframe = createIframe(
-          link,
-          post.title,
-          type
-        );
-
-        dialogContent.append(iframe);
-      }
-
-      const originalLink = safeLink(post.link);
-
-      if (originalLink) {
-
-        dialogContent.append(
-          createLink(originalLink, "Open original ↗")
-        );
-      }
+      dialogContent.append(
+        createLink(link, "Open full website ↗")
+      );
 
       dialog.showModal();
     }
@@ -1060,9 +905,8 @@
 
     dialog.addEventListener("close", () => {
 
-      // Stop videos and remove embedded content when closed.
-
       dialogContent.replaceChildren();
+
     });
 
     dialog.addEventListener("click", event => {
@@ -1082,66 +926,18 @@
       }
     });
 
-    // ==================== IMAGE PREVIEWS ====================
-
-    function createImagePreview(post, link) {
-
-      const preview = document.createElement("div");
-      preview.className = "preview";
-
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.className = "image-preview";
-      button.setAttribute("aria-label", "Enlarge image");
-
-      const img = document.createElement("img");
-
-      img.src = link;
-      img.alt = post.title;
-      img.loading = "lazy";
-
-      button.append(img);
-
-      button.addEventListener("click", () => {
-        openPreview(post, link, "image");
-      });
-
-      preview.append(button);
-
-      // If the image cannot load, keep the original link available.
-
-      img.addEventListener("error", () => {
-
-        const message = document.createElement("p");
-
-        message.className = "empty";
-        message.textContent =
-          "Image preview unavailable. Open the original link below.";
-
-        preview.replaceChildren(message);
-      });
-
-      return preview;
-    }
-
-    // ==================== WEBSITE AND MEDIA PREVIEWS ====================
-
-    function createEmbeddedPreview(post, link, type) {
+    function createWebsitePreview(post, link) {
 
       const preview = document.createElement("div");
 
-      preview.className = `preview ${type}-preview`;
+      preview.className = "website-preview";
 
       const toolbar = document.createElement("div");
       toolbar.className = "preview-toolbar";
 
       const label = document.createElement("span");
 
-      label.textContent =
-        type === "video" ? "Video preview" :
-        type === "music" ? "Music preview" :
-        "Website preview";
+      label.textContent = "Website preview";
 
       const expand = document.createElement("button");
 
@@ -1150,104 +946,41 @@
       expand.textContent = "Expand ⤢";
 
       expand.addEventListener("click", () => {
-        openPreview(post, link, type);
+
+        openWebsitePreview(post, link);
+
       });
 
       toolbar.append(label, expand);
 
-      const iframe = createIframe(
-        link,
-        post.title,
-        type
-      );
+      const iframe = createWebsiteFrame(link, post.title);
 
-      preview.append(toolbar, iframe);
+      const note = document.createElement("p");
+
+      note.className = "preview-note";
+
+      note.textContent =
+        "If the preview does not load, open the website below.";
+
+      preview.append(toolbar, iframe, note);
 
       return preview;
     }
 
-    // Choose the appropriate preview for each post.
+    // ==================== CATEGORIES ====================
 
-    function createPreview(post, link) {
+    const categories = [
+      { key: "story", label: "Stories" },
+      { key: "song", label: "Songs / Videos" },
+      { key: "image", label: "Images" },
+      { key: "data", label: "Data websites" },
+      { key: "other", label: "Other" }
+    ];
 
-      if (!link) {
-        return null;
-      }
+    let activeCategory = "all";
 
-      // Try image links directly, including links without file extensions.
-
-      if (post.kind === "image" || looksLikeImage(link)) {
-        return createImagePreview(post, link);
-      }
-
-      const youtube = getYouTubeEmbed(link);
-
-      if (youtube) {
-        return createEmbeddedPreview(post, youtube, "video");
-      }
-
-      const spotify = getSpotifyEmbed(link);
-
-      if (spotify) {
-        return createEmbeddedPreview(post, spotify, "music");
-      }
-
-      // Show websites directly inside the wall.
-
-      if (post.kind === "data" || post.kind === "other") {
-        return createEmbeddedPreview(post, link, "website");
-      }
-
-      return null;
-    }
-
-    // ==================== EXPANDABLE TEXT ====================
-
-    function addPostBody(card, post) {
-
-      if (!post.body) {
-        return;
-      }
-
-      const body = document.createElement("p");
-
-      body.className = "body";
-      body.textContent = post.body;
-
-      card.append(body);
-
-      // Keep longer posts compact.
-
-      if (
-        post.body.length > 250 ||
-        post.body.split("\n").length > 5
-      ) {
-
-        body.classList.add("story-text");
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "read-more";
-        button.textContent = "Read more";
-        button.setAttribute("aria-expanded", "false");
-
-        button.addEventListener("click", () => {
-
-          const expanded = body.classList.toggle("expanded");
-
-          button.textContent =
-            expanded ? "Read less" : "Read more";
-
-          button.setAttribute(
-            "aria-expanded",
-            String(expanded)
-          );
-        });
-
-        card.append(button);
-      }
-    }
+    const filters = document.getElementById("category-filters");
+    const filterButtons = new Map();
 
     // ==================== RENDER INDIVIDUAL POSTS ====================
 
@@ -1259,8 +992,9 @@
       const card = document.createElement("article");
       card.className = "post";
 
-      const kind = document.createElement("span");
+      // Category label.
 
+      const kind = document.createElement("span");
       kind.className = "kind";
 
       const category = categories.find(
@@ -1271,36 +1005,55 @@
 
       card.append(kind);
 
-      const title = document.createElement("h3");
+      // Post title.
 
+      const title = document.createElement("h3");
       title.textContent = post.title;
 
       card.append(title);
 
       const link = post.link ? safeLink(post.link) : null;
 
-      // Add image, website, video or music preview.
+      // Only data website posts receive embedded previews.
+      // Images, stories, songs and other posts use links.
 
-      const preview = createPreview(post, link);
+      if (link && post.kind === "data") {
 
-      if (preview) {
-        card.append(preview);
+        card.append(
+          createWebsitePreview(post, link)
+        );
       }
 
-      // Add text or expandable story.
+      // Post text or description.
 
-      addPostBody(card, post);
+      if (post.body) {
 
-      // Always provide the original link as an alternative.
+        const body = document.createElement("p");
+
+        body.className = "body";
+        body.textContent = post.body;
+
+        card.append(body);
+      }
+
+      // Clickable links for all categories.
 
       if (link) {
 
-        const label =
-          post.kind === "image" ? "Open original image ↗" :
-          post.kind === "data" ? "Open website ↗" :
-          "Open original ↗";
+        const linkLabels = {
+          story: "Read story ↗",
+          song: "Listen / Watch ↗",
+          image: "View image ↗",
+          data: "Visit website ↗",
+          other: "Open link ↗"
+        };
 
-        card.append(createLink(link, label));
+        card.append(
+          createLink(
+            link,
+            linkLabels[post.kind] || "Open link ↗"
+          )
+        );
       }
 
       // Author, date and like button.
@@ -1329,21 +1082,6 @@
 
       return card;
     }
-
-    // ==================== CATEGORIES ====================
-
-    const categories = [
-      { key: "story", label: "Stories" },
-      { key: "song", label: "Songs / Videos" },
-      { key: "image", label: "Images" },
-      { key: "data", label: "Data websites" },
-      { key: "other", label: "Other" }
-    ];
-
-    let activeCategory = "all";
-
-    const filters = document.getElementById("category-filters");
-    const filterButtons = new Map();
 
     // ==================== SORTING ====================
 
@@ -1448,7 +1186,6 @@
         }
 
         const section = document.createElement("section");
-
         section.className = "category-section";
 
         const heading = document.createElement("h2");
@@ -1460,7 +1197,6 @@
         section.append(heading);
 
         const grid = document.createElement("div");
-
         grid.className = "category-grid";
 
         for (const post of matching) {
