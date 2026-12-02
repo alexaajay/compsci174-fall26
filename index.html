@@ -60,6 +60,26 @@
       color: var(--muted);
     }
 
+    /* ==================== COURSE ACKNOWLEDGMENT ==================== */
+
+    header .course-acknowledgment {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: .85rem;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .course-acknowledgment a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .course-acknowledgment a:hover {
+      color: var(--accent);
+    }
+
     /* ==================== BUTTONS ==================== */
 
     button {
@@ -538,8 +558,20 @@
   <!-- ==================== HEADER ==================== -->
 
   <header>
+
     <h1>Alexa's Showcase Wall</h1>
+
     <p>Stories, songs, images and data sites made this semester.</p>
+
+    <p class="course-acknowledgment">
+      This web page created in partial fulfillment of the
+      Constellation course
+      <a
+        href="https://courses.cs.duke.edu/current/compsci174cn/"
+        target="_blank"
+        rel="noopener noreferrer">Compsci 174CN</a>.
+    </p>
+
   </header>
 
   <!-- ==================== MAIN TABS ==================== -->
